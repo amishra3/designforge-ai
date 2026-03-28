@@ -17,7 +17,7 @@ export type CssStrategy =
   | "styled-components"
   | "vanilla";
 
-export type AiProvider = "genspark" | "openai" | "anthropic";
+export type AiProvider = "openai" | "anthropic";
 
 export type DesignMethod = "url" | "json" | "screenshot";
 
@@ -32,8 +32,8 @@ export interface Project {
   id: string;
   name: string;
   description: string | null;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string | Date;
+  updatedAt: string | Date;
   outputType: OutputType;
   targetFramework: TargetFramework;
   cssStrategy: CssStrategy;
@@ -47,7 +47,7 @@ export interface Project {
 export interface DesignInput {
   id: string;
   projectId: string;
-  createdAt: string;
+  createdAt: string | Date;
   method: DesignMethod;
   figmaUrl: string | null;
   figmaToken: string | null;
@@ -107,17 +107,17 @@ export interface ComponentCandidate {
 export interface ContextFile {
   id: string;
   projectId: string;
-  createdAt: string;
+  createdAt: string | Date;
   filename: string;
   content: string;
   fileType: string;
-  instructions: string | null;
+  instructions?: string | null;
 }
 
 export interface GenerationRun {
   id: string;
   projectId: string;
-  createdAt: string;
+  createdAt: string | Date;
   status: GenerationStatus;
   implementationPlan: ImplementationPlan | null;
   generatedFiles: GeneratedFile[] | null;

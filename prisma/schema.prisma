@@ -7,28 +7,24 @@ datasource db {
 }
 
 model Project {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  outputType      String @default("web")
-  targetFramework String @default("nextjs")
-  cssStrategy     String @default("tailwind")
-  aiProvider      String @default("genspark")
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  outputType      String   @default("web")
+  targetFramework String   @default("react")
+  cssStrategy     String   @default("tailwind")
+  aiProvider      String   @default("openai")
   aiApiKey        String?
-
-  designInputs   DesignInput[]
-  contextFiles   ContextFile[]
-  generationRuns GenerationRun[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  designInputs    DesignInput[]
+  contextFiles    ContextFile[]
+  generationRuns  GenerationRun[]
 }
 
 model DesignInput {
-  id        String   @id @default(cuid())
-  projectId String
-  createdAt DateTime @default(now())
-
+  id                  String   @id @default(cuid())
+  projectId           String
   method              String
   figmaUrl            String?
   figmaToken          String?
@@ -36,33 +32,27 @@ model DesignInput {
   screenshotPath      String?
   parsedTokens        String?
   componentCandidates String?
-
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt           DateTime @default(now())
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
 model ContextFile {
   id        String   @id @default(cuid())
   projectId String
+  filename  String
+  content   String
+  fileType  String
   createdAt DateTime @default(now())
-
-  filename     String
-  content      String
-  fileType     String
-  instructions String?
-
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
 model GenerationRun {
-  id        String   @id @default(cuid())
-  projectId String
-  createdAt DateTime @default(now())
-
-  status             String  @default("pending")
+  id                 String   @id @default(cuid())
+  projectId          String
+  status             String   @default("pending")
   implementationPlan String?
   generatedFiles     String?
   qaReport           String?
-  errorMessage       String?
-
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt          DateTime @default(now())
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
