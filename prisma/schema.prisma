@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  outputType      String @default("web")
+  targetFramework String @default("nextjs")
+  cssStrategy     String @default("tailwind")
+  aiProvider      String @default("genspark")
+  aiApiKey        String?
+
+  designInputs   DesignInput[]
+  contextFiles   ContextFile[]
+  generationRuns GenerationRun[]
+}
+
+model DesignInput {
+  id        String   @id @default(cuid())
+  projectId String
+  createdAt DateTime @default(now())
+
+  method              String
+  figmaUrl            String?
+  figmaToken          String?
+  rawJson             String?
+  screenshotPath      String?
+  parsedTokens        String?
+  componentCandidates String?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ContextFile {
+  id        String   @id @default(cuid())
+  projectId String
+  createdAt DateTime @default(now())
+
+  filename     String
+  content      String
+  fileType     String
+  instructions String?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model GenerationRun {
+  id        String   @id @default(cuid())
+  projectId String
+  createdAt DateTime @default(now())
+
+  status             String  @default("pending")
+  implementationPlan String?
+  generatedFiles     String?
+  qaReport           String?
+  errorMessage       String?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
